@@ -21,8 +21,10 @@ import {
   MessageCircle,
   Package,
   Phone,
+  Quote,
   ShoppingBasket,
   Shirt,
+  Star,
   SprayCan,
   Sprout,
   Store,
@@ -194,6 +196,29 @@ const stats = [
   { value: '5', label: 'Products & services under one roof' },
   { value: 'Retail + Wholesale', label: 'Orders welcome' },
   { value: 'Nationwide', label: 'Delivery across Ghana' },
+]
+
+// NOTE: These are SAMPLE reviews so the layout can be seen.
+// Replace each entry with a real customer review (and the customer's permission) before launch.
+const reviews = [
+  {
+    quote:
+      'Ordering was simple and the goods arrived exactly as promised. The quality is consistent, and I know I can rely on them every time I restock my shop.',
+    role: 'Shop owner',
+    icon: Store,
+  },
+  {
+    quote:
+      'From the first call, the team was friendly and honest about what was available. Delivery was on time, and I will keep ordering for my farm.',
+    role: 'Farmer',
+    icon: Sprout,
+  },
+  {
+    quote:
+      'Fresh products, fair prices and real care for the customer. It feels good to buy from a business that treats you like a neighbour.',
+    role: 'Household customer',
+    icon: House,
+  },
 ]
 
 const promises = [
@@ -749,6 +774,59 @@ export default function Home() {
                 </div>
               )
             })}
+          </div>
+        </div>
+      </section>
+
+      <section className="reviews" id="reviews">
+        <div className="reviews-glow reviews-glow-a" aria-hidden="true" />
+        <div className="reviews-glow reviews-glow-b" aria-hidden="true" />
+        <div className="section-wrap">
+          <div className="reviews-head">
+            <span className="eyebrow light">
+              <span /> WHAT OUR CUSTOMERS SAY
+            </span>
+            <h2>
+              Trusted by people
+              <br />
+              <em>who keep coming back.</em>
+            </h2>
+          </div>
+          <div className="reviews-grid">
+            {reviews.map((r, i) => {
+              const Icon = r.icon
+              return (
+                <figure className="review-card" key={r.role}>
+                  <Quote className="review-mark" size={38} aria-hidden="true" />
+                  <div className="review-stars" aria-label="5 out of 5 stars">
+                    {[0, 1, 2, 3, 4].map((n) => (
+                      <Star key={n} size={16} fill="currentColor" />
+                    ))}
+                  </div>
+                  <blockquote>{r.quote}</blockquote>
+                  <figcaption>
+                    <span className="review-avatar">
+                      <Icon size={20} />
+                    </span>
+                    <span>
+                      <strong>{r.role}</strong>
+                      <small>Customer review 0{i + 1}</small>
+                    </span>
+                  </figcaption>
+                </figure>
+              )
+            })}
+          </div>
+          <div className="reviews-cta">
+            <p>Had a good experience with us? We would love to hear it.</p>
+            <a
+              className="button button-gold"
+              href="https://wa.me/233533580071?text=Hello%20Formidable%20Grace%20Enterprise%2C%20I%20would%20like%20to%20share%20my%20experience."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Share your experience <MessageCircle size={17} />
+            </a>
           </div>
         </div>
       </section>
