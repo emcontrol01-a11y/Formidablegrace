@@ -630,3 +630,18 @@ img, svg, video, iframe { max-width: 100%; }
 @media (max-width: 520px) {
   .hero-index { display: none; }
 }
+
+/* ---------- Formidable Difference: show the full egg photo, uncropped ---------- */
+.why-visual { aspect-ratio: 736 / 981; height: auto; min-height: 0; max-height: none; width: 100%; }
+.why-visual > img { animation: none; }
+@media (min-width: 761px) { .why-visual { max-width: 520px; justify-self: center; } }
+
+/* ---------- Leadership: 07 Administrative Officer (own centred row) ---------- */
+.org-row-extra { grid-template-columns: minmax(0, calc((100% - 66px) / 4)); justify-content: center; padding-top: 0; margin-top: 22px; }
+.org-row-extra::before, .org-row-extra .leader-dept::before { display: none; }
+@media (max-width: 1100px) {
+  .org-row-extra { grid-template-columns: minmax(0, calc((100% - 22px) / 2)); margin-top: 56px; }
+}
+@media (max-width: 600px) {
+  .org-row-extra { grid-template-columns: 1fr; margin-top: 28px; }
+}

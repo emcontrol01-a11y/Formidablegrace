@@ -6,6 +6,7 @@ import {
   Boxes,
   Briefcase,
   Calculator,
+  ClipboardList,
   Check,
   Cog,
   Crown,
@@ -270,6 +271,14 @@ const departments = [
     icon: Lightbulb,
   },
 ]
+
+const admin = {
+  name: 'Ilham Seidu Abugre',
+  title: 'Administrative Officer',
+  text: 'Handles office administration, staff records, correspondence, documentation and general office activities.',
+  photo: '/team-ilham-seidu-abugre.jpg',
+  icon: ClipboardList,
+}
 
 function Portrait({ name, photo }: { name: string; photo: string }) {
   return (
@@ -664,8 +673,8 @@ export default function Home() {
       <section className="why section-wrap">
         <div className="why-visual">
           <Image
-            src="/ghana-farm-products.png"
-            alt="Fresh eggs ready for customers at a local farm"
+            src="/formidable-eggs.jpg"
+            alt="A hand picking a fresh egg from stacked trays of eggs at a market"
             fill
             sizes="(max-width: 760px) 100vw, 50vw"
           />
@@ -811,6 +820,20 @@ export default function Home() {
                   </article>
                 )
               })}
+            </div>
+
+            <div className="org-row org-row-extra">
+              <article className="leader leader-dept">
+                <Portrait name={admin.name} photo={admin.photo} />
+                <div className="leader-body">
+                  <span className="leader-rank">
+                    <admin.icon size={15} /> 07
+                  </span>
+                  <h3>{admin.name}</h3>
+                  <strong>{admin.title}</strong>
+                  <p>{admin.text}</p>
+                </div>
+              </article>
             </div>
           </div>
         </div>
